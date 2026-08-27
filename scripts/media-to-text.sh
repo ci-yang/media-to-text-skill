@@ -101,13 +101,13 @@ is_url() {
 
 is_video() {
     local ext="${1##*.}"
-    ext="${ext,,}"
+    ext="$(printf %s "$ext" | tr "[:upper:]" "[:lower:]")"
     [[ "$ext" =~ ^(mp4|mkv|avi|mov|webm|flv)$ ]]
 }
 
 is_audio() {
     local ext="${1##*.}"
-    ext="${ext,,}"
+    ext="$(printf %s "$ext" | tr "[:upper:]" "[:lower:]")"
     [[ "$ext" =~ ^(mp3|wav|m4a|flac|ogg|aac|aiff)$ ]]
 }
 
